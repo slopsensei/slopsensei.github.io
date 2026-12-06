@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Support" description="Report a bug or ask a question about Slop Sensei, and answers to common questions.">
+<article class="prose">
+  <span class="kicker">Support</span>
+  <h1>How can we help?</h1>
+  <p>Slop Sensei collects nothing, so we only hear about a problem if you tell us.</p>
+  <div class="cards two">
+    <a href={`${site.issues}/new`}><strong>Report a bug</strong><span>Tell us your editor, its version and what you saw.</span><em>Open an issue →</em></a>
+    <a href={`mailto:${site.email}?subject=Slop%20Sensei`}><strong>Email us</strong><span>Ideas, questions or anything else.</span><em>{site.email} →</em></a>
+  </div>
+
+  <h2 id="faq">FAQ</h2>
+  <div class="faq">
+    <details><summary>Is it really free?</summary><p>Yes. Lessons cost no AI tokens. <strong>Improve with AI</strong> is optional, uses the AI your editor already has, and shows the cost first.</p></details>
+    <details><summary>Which editors does it work in?</summary><p>VS Code, Cursor, Windsurf and other VS Code-based editors, plus IntelliJ IDEA, Android Studio and other JetBrains IDEs. See <a href="/download">Install</a>.</p></details>
+    <details><summary>Which languages does it understand?</summary><p>Kotlin and TypeScript work best. Java, Swift, Dart, Go, C# and Rust also get step-by-step lessons.</p></details>
+    <details><summary>Which AI agents does it work with?</summary><p>All of them: Claude Code, Cursor, Codex, Copilot, Gemini CLI. Slop Sensei reads the change from git.</p></details>
+    <details><summary>Will it change my code?</summary><p>Never. It only reads. Lessons play in copies, and ending a lesson opens your real file at the same place.</p></details>
+    <details><summary>Where are the shortcuts and settings?</summary><p>In the <a href="/guide">Guide</a>.</p></details>
+  </div>
+</article>
+</Base>

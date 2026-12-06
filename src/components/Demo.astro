@@ -1,0 +1,172 @@
+---
+// Live lesson demo: a Kotlin change typed step by step, in the plugin's "at the bottom" layout.
+---
+<div class="stage" id="demo">
+      <img class="enso" src="/enso.svg" alt="">
+      <div class="demo" role="region" aria-label="Live demo of a Slop Sensei lesson">
+        <div class="chrome">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="tab">CachedUserRepository.kt <em>· lesson copy</em></span>
+          <span class="where">Slop Sensei</span>
+        </div>
+        <div class="code" id="code"><div id="lines"></div><div class="toast" id="toast"></div></div>
+        <div class="lesson">
+          <div class="l-head">
+            <span class="stepname"><img src="/logo.svg" alt=""><span id="stepNo">Step 1 of 4</span> · <code id="stepName"></code></span>
+            <span class="sp"></span>
+            <span class="seg"><span class="on">Built-in</span><span>✨ Improve with AI</span></span>
+            <button class="chip end" id="end">End lesson</button>
+          </div>
+          <div class="say" id="say"></div>
+          <div class="meta-row"><span class="why" id="why"></span><span class="next" id="next"></span></div>
+          <div class="controls">
+            <button class="ctl" id="prev" aria-label="Previous step"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 2v10M12 2 5 7l7 5z" stroke="currentColor" fill="currentColor" stroke-width="1.6"/></svg></button>
+            <button class="ctl play" id="play" aria-label="Play"><svg id="playIco" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg></button>
+            <button class="ctl" id="nextBtn" aria-label="Next step"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M11 2v10M2 2l7 5-7 5z" stroke="currentColor" fill="currentColor" stroke-width="1.6"/></svg></button>
+            <div class="bar" id="bar"></div>
+            <button class="pill" id="speed">1x</button>
+            <button class="pill" id="voice" title="Hear it with your browser's voice">🔇 Voice</button>
+          </div>
+        </div>
+      </div>
+      <p class="caption">A real lesson, playing. Click in the code to pause, or turn on the voice.</p>
+    </div>
+
+<script>
+// ---------- Live lesson demo (prototype), "at the bottom" layout ----------
+const STEPS = [
+  { name: 'class CachedUserRepository', at: 0,
+    code: ['class CachedUserRepository(', '    private val api: UserApi,', '    private val dao: UserDao,', ') {', '}'],
+    say: 'First, a repository class. It takes the API that fetches users from the network, and a DAO that reads and writes the local database.',
+    why: 'Screens ask one class for a user, wherever it comes from.' },
+  { name: 'getUser(id)', at: 'end',
+    code: ['    suspend fun getUser(id: String): User {', '        val cached = dao.find(id)', '        if (cached != null && !cached.isStale()) return cached', '', '        val fresh = api.fetchUser(id)', '        dao.save(fresh.copy(savedAt = now()))', '        return fresh', '    }'],
+    say: 'getUser looks in the database first. A fresh copy comes back at once, with no network call. Otherwise it fetches the user, saves it with the time, and returns it.',
+    why: 'Cache first, so the profile opens instantly, even offline.' },
+  { name: 'User.isStale()', at: 'end',
+    code: ['', '    private fun User.isStale(): Boolean =', '        now() - savedAt > MAX_AGE_MS'],
+    say: 'isStale is an extension function on User. A saved copy is stale once it is older than MAX AGE. It is private, so only this repository uses it.',
+    why: 'Keeps cache rules out of the User model.' },
+  { name: 'companion object', at: 'end',
+    code: ['', '    private fun now() = System.currentTimeMillis()', '', '    companion object {', '        const val MAX_AGE_MS = 5 * 60 * 1000L // five minutes', '    }'],
+    say: 'Last, a helper for the current time, and the constant. Five minutes is how long a saved user stays fresh. Change this one number to tune the cache.',
+    why: 'Your prompt asked for "about five minutes".' },
+];
+const KW = /\b(class|private|val|var|fun|suspend|if|return|companion|object|const|null)\b/g;
+const $ = (id: string) => document.getElementById(id) as any;
+let lines = [], step = 0, playing = false, speed = 1, voice = false, timer = null, wordTimer = null, wordIdx = 0, typed = 0,
+    range = [0, 0], stepStart = 0, target = [], started = false, hover = false;
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function hi(s) {
+  let c = '', i = s.indexOf('//'); if (i >= 0) { c = s.slice(i); s = s.slice(0, i); }
+  return esc(s).replace(KW, '<span class="tk-k">$1</span>')
+    .replace(/\b([A-Z][A-Za-z]+)\b/g, m => `<span class="tk-t">${m}</span>`)
+    .replace(/\b(\d[\d_]*L?)\b/g, '<span class="tk-n">$1</span>')
+    .replace(/\b([a-z][A-Za-z]*)(?=\()/g, '<span class="tk-f">$1</span>') + (c ? `<span class="tk-c">${esc(c)}</span>` : '');
+}
+function render(caretLine = -1, caretCol = 0) {
+  $('lines').innerHTML = lines.map((l, i) => {
+    const body = i === caretLine ? hi(l.slice(0, caretCol)) + '<span class="caret"></span>' : hi(l);
+    const on = i >= range[0] && i <= range[1] && l.trim();
+    return `<div class="ln${on ? ' hl' : ''}"><span>${i + 1}</span><span>${body || ' '}</span></div>`;
+  }).join('');
+  // keep the lines being explained in view
+  const el = $('code'), row = el.querySelector('.ln.hl') || el.querySelector('.ln');
+  if (row) { const lh = row.offsetHeight, want = Math.max(0, (Math.max(caretLine, range[0])) * lh - el.clientHeight * 0.45); el.scrollTop = playing ? el.scrollTop + (want - el.scrollTop) * 0.25 : want; }
+}
+function renderLesson() {
+  const s = STEPS[step], words = s.say.split(' ');
+  $('stepNo').textContent = `Step ${step + 1} of ${STEPS.length}`;
+  $('stepName').textContent = s.name;
+  $('say').innerHTML = words.map((w, j) => `<span class="w${j < wordIdx ? ' past' : ''}${j === wordIdx && playing ? ' now' : ''}">${esc(w)}</span>`).join(' ');
+  $('why').innerHTML = `<b>Why</b> · ${s.why}`;
+  $('next').innerHTML = step < STEPS.length - 1 ? `Next: <code>${STEPS[step + 1].name}</code>` : 'Last step';
+  $('bar').innerHTML = STEPS.map((_, i) => `<i data-i="${i}"><b style="width:${i < step ? 100 : i === step ? Math.round(100 * Math.min(wordIdx, words.length) / words.length) : 0}%"></b></i>`).join('');
+  // keep the spoken word in view (two visible lines)
+  const now = $('say').querySelector('.now'); if (now) $('say').scrollTop = Math.max(0, now.offsetTop - $('say').offsetTop - 8 - 23);
+}
+function insert(s, full) {
+  const at = s.at === 'end' ? lines.length - 1 : 0;
+  lines.splice(at, 0, ...s.code.map(c => full ? c : ''));
+  return at;
+}
+function startStep(n) {
+  clearTimeout(timer); clearTimeout(wordTimer); if (window.speechSynthesis) speechSynthesis.cancel();
+  step = n; wordIdx = 0; typed = 0; lines = [];
+  for (let i = 0; i < n; i++) insert(STEPS[i], true);
+  stepStart = insert(STEPS[n], false); target = STEPS[n].code;
+  range = [stepStart, stepStart + target.length - 1];
+  render(); renderLesson();
+  if (playing) { tick(); speak(); }
+}
+function tick() {
+  if (!playing) return;
+  const total = target.join('').length, nWords = STEPS[step].say.split(' ').length;
+  const goal = Math.ceil(total * Math.min(1, (wordIdx + 1) / (nWords * 0.75)));
+  if (typed < goal) typed = Math.min(goal, typed + 3);
+  let left = typed, cl = -1, cc = 0;
+  target.forEach((t, i) => { lines[stepStart + i] = t; if (cl < 0 && left < t.length) { cl = stepStart + i; cc = Math.max(0, left); } left -= t.length; });
+  if (cl < 0) { cl = stepStart + target.length - 1; cc = target[target.length - 1].length; }
+  render(cl, cc);
+  timer = setTimeout(tick, 28 / speed);
+}
+function speak() {
+  const s = STEPS[step], words = s.say.split(' ');
+  if (voice && window.speechSynthesis) {
+    const u = new SpeechSynthesisUtterance(s.say); u.rate = speed;
+    let p = 0; const starts = words.map(w => { const a = p; p += w.length + 1; return a; });
+    u.onboundary = e => { if (e.name === 'word') { wordIdx = starts.findIndex((a, j) => e.charIndex < (starts[j + 1] ?? 1e9)); renderLesson(); } };
+    u.onend = () => { if (playing) { wordIdx = words.length; finishStep(); } };
+    speechSynthesis.speak(u);
+  } else {
+    const adv = () => {
+      if (!playing) return;
+      wordIdx++; renderLesson();
+      if (wordIdx >= words.length) return finishStep();
+      wordTimer = setTimeout(adv, (230 + words[wordIdx - 1].length * 18) / speed);
+    };
+    wordTimer = setTimeout(adv, 300 / speed);
+  }
+}
+function finishStep() {
+  wordTimer = setTimeout(() => {
+    if (!playing) return;
+    if (step < STEPS.length - 1) startStep(step + 1);
+    else { playing = false; clearTimeout(timer); fill(); setPlayIcon(); renderLesson(); toast('Lesson done. Press ▶ to replay.'); }
+  }, 900 / speed);
+}
+function fill() { target.forEach((t, i) => lines[stepStart + i] = t); render(); }
+function setPlayIcon() {
+  $('playIco').innerHTML = playing ? '<path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/>' : '<path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/>';
+  $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function play() {
+  const replay = step === STEPS.length - 1 && wordIdx >= STEPS[step].say.split(' ').length;
+  playing = true; started = true; setPlayIcon(); startStep(replay ? 0 : step);
+}
+function pause(msg) {
+  playing = false; clearTimeout(timer); clearTimeout(wordTimer); if (window.speechSynthesis) speechSynthesis.cancel();
+  fill(); setPlayIcon(); renderLesson(); if (msg) toast(msg);
+}
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2400); }
+
+$('play').onclick = () => playing ? pause() : play();
+$('prev').onclick = () => startStep(Math.max(0, step - 1));
+$('nextBtn').onclick = () => startStep(Math.min(STEPS.length - 1, step + 1));
+$('speed').onclick = () => { const s = [1, 1.5, 2, 0.75]; speed = s[(s.indexOf(speed) + 1) % s.length]; $('speed').textContent = speed + 'x'; if (playing) startStep(step); };
+$('voice').onclick = () => { voice = !voice; $('voice').textContent = voice ? '🔊 Voice' : '🔇 Voice'; $('voice').classList.toggle('on', voice); if (playing) startStep(step); };
+$('code').onclick = () => playing && pause('Paused: you clicked in the code. Press ▶ to go on.');
+$('end').onclick = () => { pause(); toast(`Lesson ended. Opening the real file at line ${range[0] + 1}.`); };
+$('bar').onclick = e => { const s = e.target.closest('i'); if (s) startStep(+s.dataset.i); };
+$('demo').onmouseenter = () => hover = true; $('demo').onmouseleave = () => hover = false;
+addEventListener('keydown', e => {
+  if (!hover) return;
+  if (e.key === ' ' || e.key === 'k') { e.preventDefault(); $('play').click(); }
+  if (e.key === 'ArrowRight') $('nextBtn').click(); if (e.key === 'ArrowLeft') $('prev').click();
+});
+// First frame: step 1 already typed. Starts by itself (muted) once visible; stays still with reduced motion.
+startStep(0); fill();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !started && !reduce) setTimeout(play, 700); if (!e.isIntersecting && playing) pause(); }, { threshold: .5 }).observe($('demo'));
+</script>

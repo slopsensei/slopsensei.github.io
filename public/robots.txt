@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://slopsensei.shipronin.com/sitemap-index.xml

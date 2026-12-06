@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+---
+<Base>
+<!-- HERO: description + live demo, together in the first view -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow"><i></i>Free · runs on your computer</span>
+      <h1>Your AI wrote it.<br>Now <span class="brushed">understand it.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 15C58 7 150 3 297 6c2 0 2 3 0 3-70 1-130 3-180 6-40 2-78 4-112 6-3 0-4-4-2-6z"/></svg></span></h1>
+      <p class="lead">Slop Sensei turns your agent's code into a lesson inside your editor. It types each piece in the order a person would build it, and explains why, out loud.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="/download#vscode">Install for VS Code <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="editors" aria-label="Also available for">
+        <span>Also for</span>
+        <a href="/download#cursor">Cursor</a>
+        <a href="/download#windsurf">Windsurf</a>
+        <a href="/download#intellij">IntelliJ IDEA</a>
+        <a href="/download#android-studio">Android Studio</a>
+      </div>
+      <p class="small">No account, no AI tokens, nothing leaves your computer.</p>
+    </div>
+    <Demo />
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="zero" id="promise">
+  <div class="container">
+    <div class="section-head"><span class="kicker">The promise</span><h2 class="phrases"><span>Nothing to pay.</span> <span>Nothing touched.</span> <span>Nothing sent.</span></h2></div>
+    <div class="zeros">
+      <div>
+        <div class="zero-mark"><img src="/enso.svg" aria-hidden="true" alt=""><span>0</span></div>
+        <h3>AI tokens</h3>
+        <p>Lessons are built from your code and your agent's own notes. AI runs only when you press <strong>✨ Improve</strong>, on the plan you already have.</p>
+      </div>
+      <div>
+        <div class="zero-mark"><img src="/enso.svg" aria-hidden="true" alt=""><span>0</span></div>
+        <h3>Edits to your code</h3>
+        <p>Lessons play in read-only copies. Your files, git index and branches stay exactly as they were.</p>
+      </div>
+      <div>
+        <div class="zero-mark"><img src="/enso.svg" aria-hidden="true" alt=""><span>0</span></div>
+        <h3>Tracking</h3>
+        <p>No account, no analytics, no telemetry. Even the voices run on your computer.</p>
+      </div>
+    </div>
+    <p class="zero-foot"><a href="/privacy">Read the privacy note →</a></p>
+  </div>
+</section>
+
+<!-- WHY: what Sensei does that the alternatives don't -->
+<section id="why">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Why not just ask the chat?</span><h2>Chat explains. <span class="brushed" style="white-space:normal">Sensei teaches.</span></h2></div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="visually-hidden">What you get</span></th><th scope="col" class="us"><img src="/logo.svg" alt="">Slop Sensei</th><th scope="col">Asking the AI chat</th><th scope="col">Reading the diff</th></tr></thead>
+        <tbody>
+          <tr><td>Follows the order it was built</td><td class="us yes" aria-label="Yes">✓</td><td class="meh">sometimes</td><td class="no" aria-label="No">—</td></tr>
+          <tr><td>Next to the real code, lines highlighted</td><td class="us yes" aria-label="Yes">✓</td><td class="no" aria-label="No">—</td><td class="yes" aria-label="Yes">✓</td></tr>
+          <tr><td>Explained out loud, at your speed</td><td class="us yes" aria-label="Yes">✓</td><td class="no" aria-label="No">—</td><td class="no" aria-label="No">—</td></tr>
+          <tr><td>Costs no AI tokens</td><td class="us yes" aria-label="Yes">✓</td><td class="no" aria-label="No">—</td><td class="yes" aria-label="Yes">✓</td></tr>
+          <tr><td>Can't change your code by accident</td><td class="us yes" aria-label="Yes">✓</td><td class="meh">depends on mode</td><td class="yes" aria-label="Yes">✓</td></tr>
+          <tr><td>Pause, rewind, pick up tomorrow</td><td class="us yes" aria-label="Yes">✓</td><td class="no" aria-label="No">—</td><td class="no" aria-label="No">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-foot">Questions? See the <a href="/support#faq">FAQ</a>.</p>
+  </div>
+</section>
+</Base>

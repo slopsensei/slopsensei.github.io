@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy" description="Slop Sensei runs on your computer, has no analytics, and sends nothing unless you ask.">
+<article class="prose">
+  <span class="kicker">Privacy</span>
+  <h1>Your code stays on your computer.</h1>
+  <p>Slop Sensei has no account, no analytics and no telemetry. Your code, your lessons and the voices all stay on your computer.</p>
+
+  <h2>It sends something only when you ask</h2>
+  <ul>
+    <li><strong>Download a natural voice:</strong> the voice files come once from Hugging Face and jsDelivr.</li>
+    <li><strong>Press Improve with AI:</strong> the lesson's changes and your agent's notes go to the AI you chose (your editor's AI, Claude Code, or the Anthropic API with your key). You see the estimated tokens first.</li>
+    <li><strong>Press Add step to chat:</strong> the step is put into your editor's chat box, unsent. Nothing goes anywhere unless you send it.</li>
+  </ul>
+  <p>An Anthropic API key, if you give one, stays in your editor's secret storage. This website has no cookies and no analytics either.</p>
+  <p>The full privacy note comes with the plugin. Questions? See <a href="/support">Support</a>.</p>
+</article>
+</Base>
