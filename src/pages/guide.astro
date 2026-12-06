@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Guide" description="How to use Slop Sensei: start a lesson, controls and keyboard shortcuts, voices, who writes the explanations, and settings.">
+<article class="prose">
+  <span class="kicker">Guide</span>
+  <h1>Using Slop Sensei</h1>
+  <p>Everything the home page leaves out: how to start a lesson, the controls and shortcuts, the voices, and where the explanations come from.</p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#start">Start a lesson</a><a href="#playing">While it plays</a><a href="#keys">Shortcuts</a><a href="#voice">Voices</a><a href="#explanations">Explanations</a><a href="#settings">Settings</a><a href="#languages">Languages</a>
+  </nav>
+
+  <h2 id="start">Start a lesson</h2>
+  <p>Open a project that uses git, then do one of these:</p>
+  <ul>
+    <li>Click <strong>Slop Sensei</strong> in the status bar.</li>
+    <li>Press <kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> on Windows and Linux).</li>
+    <li>Use the Slop Sensei button in the Source Control view, or at the top right of an editor.</li>
+    <li>In JetBrains IDEs, choose <strong>Tools › Start a Lesson…</strong></li>
+  </ul>
+  <p>Then pick what to learn. Each choice shows its size and how long the lesson takes.</p>
+  <table>
+    <tr><th>Source</th><th>What it teaches</th></tr>
+    <tr><td><strong>Uncommitted changes</strong></td><td>Everything not committed yet, including new files</td></tr>
+    <tr><td><strong>This branch</strong></td><td>Everything since the branch left main, including uncommitted work</td></tr>
+    <tr><td><strong>Last commit</strong></td><td>The changes in the last commit</td></tr>
+    <tr><td><strong>Record your agent</strong></td><td>Only what changes while recording. Start, let your agent work, then stop.</td></tr>
+    <tr><td><strong>Resume a saved lesson</strong></td><td>A lesson from before, from where you stopped</td></tr>
+  </table>
+  <p>To learn one file, right-click it and choose <strong>Teach Changes in This File</strong>.</p>
+  <p class="callout">Slop Sensei only reads git. Lessons play in read-only copies, so it never changes your files, index or branches, even when you rewind.</p>
+
+  <h2 id="playing">While it plays</h2>
+  <ul>
+    <li><strong>The code.</strong> The teacher types each class, field and method into the editor and highlights the lines it is explaining.</li>
+    <li><strong>Where the lesson sits.</strong> Beside the code, as an outline of every step, or at the bottom, showing the current step and what comes next. The layout button in the lesson's header switches between them.</li>
+    <li><strong>Following the voice.</strong> The word being spoken is marked, and sentences already said turn grey.</li>
+    <li><strong>Click or type in the code</strong> and the lesson pauses, so you can look around. Press play to go on.</li>
+    <li><strong>Add step to chat</strong> puts the whole step (file, lines, code and explanation) into your editor's own AI chat, unsent, with "Explain only. Don't edit files or run commands unless I ask." Copilot Chat in VS Code, Cursor's chat in Cursor.</li>
+    <li><strong>End lesson</strong> opens the real file at the same place. When the lesson is done, choose <strong>Replay</strong> or <strong>Open real files</strong>.</li>
+  </ul>
+
+  <h2 id="keys">Keyboard shortcuts</h2>
+  <h3>In the lesson</h3>
+  <table>
+    <tr><th>Key</th><th>Action</th></tr>
+    <tr><td><kbd>Space</kbd> or <kbd>K</kbd></td><td>Play / pause</td></tr>
+    <tr><td><kbd>J</kbd> / <kbd>L</kbd></td><td>Back / forward 10 seconds</td></tr>
+    <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Previous / next step</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>&lt;</kbd> / <kbd>Shift</kbd>+<kbd>&gt;</kbd></td><td>Slower / faster (0.5x to 2x)</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Replay this step</td></tr>
+    <tr><td><kbd>V</kbd></td><td>Voice on / off</td></tr>
+  </table>
+  <h3>From the editor</h3>
+  <table>
+    <tr><th>Mac</th><th>Windows and Linux</th><th>Action</th></tr>
+    <tr><td><kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td><td>Start a lesson</td></tr>
+    <tr><td><kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td><td>Play / pause</td></tr>
+    <tr><td><kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>→</kbd></td><td>Previous / next step</td></tr>
+    <tr><td><kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> / <kbd>L</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>J</kbd> / <kbd>L</kbd></td><td>Back / forward 10 seconds</td></tr>
+  </table>
+  <p>You can also click or drag the progress bar, click any step to jump to it, and pick a speed from the <strong>1x ▾</strong> menu.</p>
+
+  <h2 id="voice">Voices</h2>
+  <p>The teacher reads each explanation aloud, and each step waits for it. Click the voice name in the lesson, or run <strong>Slop Sensei: Choose Voice</strong>. All voices are free and run on your computer.</p>
+  <table>
+    <tr><th>Voice</th><th>What it is</th></tr>
+    <tr><td><strong>Natural voices</strong></td><td>The most human-sounding: 13 English voices, American and British. Downloaded once from inside the picker. <strong>Fast</strong> (about 350 MB) uses the GPU; <strong>Small</strong> (about 125 MB) runs on the CPU and is slower.</td></tr>
+    <tr><td><strong>Mac voices</strong></td><td>macOS voices, including the free Premium and Enhanced ones (for example Ava, Zoe, Evan, or Isha for Indian English). Hindi voices too.</td></tr>
+    <tr><td><strong>Basic voice</strong></td><td>The editor's built-in voice. The most robotic.</td></tr>
+  </table>
+  <p><strong>Automatic</strong> (the default) uses a natural voice if downloaded, else a Premium or Enhanced Mac voice, else the basic voice. Turn the voice off with the speaker button or <kbd>V</kbd>. <strong>Remove natural voices</strong> in the picker deletes the downloaded files.</p>
+
+  <h2 id="explanations">Who writes the explanations</h2>
+  <p>Lessons never call an AI unless you ask, so they cost nothing by default.</p>
+  <ul>
+    <li><strong>Built-in.</strong> Slop Sensei reads the change from git, finds the classes, methods and fields, and describes what is being built. It works for any change, but cannot say why.</li>
+    <li><strong>Agent notes (free).</strong> Run <strong>Slop Sensei: Set Up Agent Notes</strong> once per project. Your agent then writes down, after each task, why it built each piece that way, in <code>.slopsensei/notes.md</code>. That costs it a few hundred tokens per task, and each reason shows up in the matching step. Only work done after setup has notes.</li>
+    <li><strong>✨ Improve with AI (when you ask).</strong> Rewrites the lesson as a full teacher's explanation, using the agent's notes. It shows the estimated tokens first, asks above 20,000, and saves the result, so replaying is free. Both versions are kept; switch with <strong>Built-in | ✨ Improved</strong>.</li>
+  </ul>
+  <h3>Which AI Improve uses</h3>
+  <table>
+    <tr><th>Editor</th><th>AI</th></tr>
+    <tr><td>VS Code</td><td>GitHub Copilot, through VS Code's Language Model API. VS Code asks once to allow it.</td></tr>
+    <tr><td>Cursor</td><td>Cursor's own agent (<code>cursor-agent</code>), read-only, on your Cursor plan. Log in once with <code>cursor-agent login</code>; the Connect button does it for you.</td></tr>
+    <tr><td>JetBrains IDEs</td><td>Claude Code (<code>claude -p</code>, if logged in), then Cursor's agent, then an Anthropic API key kept in the IDE's password safe.</td></tr>
+  </table>
+  <p>If your editor's AI isn't available, Slop Sensei falls back to an Anthropic API key, Claude Code or the Cursor agent. A request that fails is never repeated elsewhere, so tokens are never spent twice.</p>
+
+  <h2 id="settings">Settings</h2>
+  <table>
+    <tr><th>Setting</th><th>What it does</th></tr>
+    <tr><td><code>slopSensei.narration.mode</code></td><td><code>notes</code> (default), or <code>ai</code> to explain every new lesson with AI straight away</td></tr>
+    <tr><td><code>slopSensei.narration.language</code></td><td>English, Hindi or Hinglish</td></tr>
+    <tr><td><code>slopSensei.narration.level</code></td><td>junior, mid or senior</td></tr>
+    <tr><td><code>slopSensei.narration.provider</code></td><td>Pick the AI for Improve: <code>editor</code>, <code>cursor-cli</code>, <code>claude-cli</code>, <code>anthropic</code>, or <code>offline</code> to turn AI off</td></tr>
+    <tr><td><code>slopSensei.narration.confirmAboveTokens</code></td><td>Ask before Improve above this many tokens (default 20,000)</td></tr>
+    <tr><td><code>slopSensei.voice.enabled</code></td><td>Voice on or off</td></tr>
+  </table>
+
+  <h2 id="languages">Languages</h2>
+  <p>Kotlin and TypeScript work best. Java, Swift, Dart, Go, C# and Rust also get class-and-method steps. Other files get one step per change.</p>
+  <p>Not in this version yet: Word, Excel and PowerPoint files, a live mode that pauses the agent while it writes, and a debug mode.</p>
+  <p>Stuck? See <a href="/support">Support</a>.</p>
+</article>
+</Base>

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { getLatest, kb } from '../lib/releases';
+const latest = await getLatest();
+const zip = latest.jetbrainsZip;
+---
+<Base title="Install" description="Install Slop Sensei for free in VS Code, Cursor, Windsurf, IntelliJ IDEA or Android Studio. It takes about a minute." hideInstall>
+<div class="page">
+  <span class="eyebrow"><i></i>Version {latest.version}</span>
+  <h1>Install Slop Sensei</h1>
+  <p class="lead">Free. Pick your editor; it takes about a minute.</p>
+
+  <div class="tabs" role="tablist" aria-label="Editor">
+    <button role="tab" id="t-vscode" aria-controls="vscode" aria-selected="true" class="on" data-p="vscode">VS Code</button>
+    <button role="tab" id="t-cursor" aria-controls="cursor" aria-selected="false" data-p="cursor">Cursor &amp; Windsurf</button>
+    <button role="tab" id="t-jetbrains" aria-controls="jetbrains" aria-selected="false" data-p="jetbrains">IntelliJ &amp; Android Studio</button>
+  </div>
+
+  <div class="panel on" id="vscode" role="tabpanel" aria-labelledby="t-vscode">
+    <ol>
+      <li>Open <strong>Slop Sensei</strong> on the VS Code Marketplace and click <strong>Install</strong>. Or search <strong>Slop Sensei</strong> in the Extensions view.</li>
+      <li>Open a project that uses git.</li>
+      <li>Click <strong>Slop Sensei</strong> in the status bar and pick what to learn.</li>
+    </ol>
+    <a class="btn btn-primary" href={site.marketplace}>Open in Marketplace →</a>
+    <p class="facts">VS Code {site.vscodeMin} or newer · updates by itself</p>
+  </div>
+
+  <div class="panel" id="cursor" role="tabpanel" aria-labelledby="t-cursor" hidden>
+    <ol>
+      <li>Search <strong>Slop Sensei</strong> in your editor's Extensions view and click <strong>Install</strong>. It comes from Open VSX, the store these editors use.</li>
+      <li>Open a project that uses git.</li>
+      <li>Click <strong>Slop Sensei</strong> in the status bar and pick what to learn.</li>
+    </ol>
+    <a class="btn btn-ghost" href={site.openvsx}>View on Open VSX →</a>
+    <p class="facts">Cursor, Windsurf, VSCodium and other VS Code-based editors · updates by itself</p>
+  </div>
+
+  <div class="panel" id="jetbrains" role="tabpanel" aria-labelledby="t-jetbrains" hidden>
+    <ol>
+      <li>Download the plugin file below. <strong>Don't unzip it.</strong></li>
+      <li>In <strong>Settings › Plugins</strong>, click <strong>⚙</strong> and choose <strong>Install Plugin from Disk…</strong></li>
+      <li>Pick the file, restart, then choose <strong>Tools › Start a Lesson…</strong></li>
+    </ol>
+    <a class="btn btn-primary" href={zip.url}>Download .zip · {kb(zip.size)}</a>
+    <p class="facts">IntelliJ IDEA, Android Studio and other JetBrains IDEs, version {site.jetbrainsMin} or newer · <code>{zip.name}</code></p>
+  </div>
+
+  <p class="after">Shortcuts, voices and agent notes are in the <a href="/guide">Guide</a>. Found a problem? <a href="/support">Tell us</a>.<br>
+  Enjoying it? <a href={site.sponsor}>♥ Sponsor on GitHub</a> to keep it free.</p>
+  <p class="small">The license comes with the plugin. See what stays on your computer in the <a href="/privacy">privacy note</a>.</p>
+</div>
+</Base>
+
+<script>
+  // #cursor, #windsurf → Open VSX tab; #intellij, #android-studio, #jetbrains → JetBrains tab.
+  const alias: Record<string, string> = { vscode: 'vscode', cursor: 'cursor', windsurf: 'cursor', vscodium: 'cursor', jetbrains: 'jetbrains', intellij: 'jetbrains', 'android-studio': 'jetbrains' };
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
+  const show = (id: string, focus = false) => {
+    tabs.forEach((t) => { const on = t.dataset.p === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    document.querySelectorAll<HTMLElement>('.panel').forEach((p) => { const on = p.id === id; p.classList.toggle('on', on); p.hidden = !on; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(t.dataset.p!); history.replaceState(null, '', '#' + t.dataset.p); });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) show(tabs[(i + d + tabs.length) % tabs.length].dataset.p!, true);
+    });
+  });
+  const fromHash = () => { const id = alias[location.hash.slice(1)]; if (id) show(id); };
+  fromHash(); addEventListener('hashchange', fromHash);
+</script>

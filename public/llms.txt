@@ -1,0 +1,8 @@
+# Slop Sensei
+
+> Slop Sensei turns code written by any AI agent (Claude Code, Cursor, Codex, Copilot, Gemini CLI) into a lesson inside the editor. It types each class, field and method in the order a person would build them, and explains each one out loud. Free; runs on your computer; no AI tokens by default; never changes your files.
+
+- [Install](https://slopsensei.shipronin.com/download): VS Code (Marketplace), Cursor and Windsurf (Open VSX), IntelliJ IDEA and Android Studio (plugin zip, 2026.2+)
+- [Guide](https://slopsensei.shipronin.com/guide): starting a lesson, shortcuts, voices, explanations, settings
+- [Privacy](https://slopsensei.shipronin.com/privacy): what stays on your computer and what is sent when
+- [Support](https://slopsensei.shipronin.com/support): report a bug, FAQ
