@@ -14,6 +14,8 @@ export const site = {
   jetbrainsMarketplace: 'https://plugins.jetbrains.com/plugin/37072-slop-sensei',
   vscodeMin: '1.90',
   jetbrainsMin: '2026.2',
+  jetbrainsVersion: '0.5.1', // the version on JetBrains Marketplace; may trail the latest release
+
 };
 
 export const fallbackRelease = {
