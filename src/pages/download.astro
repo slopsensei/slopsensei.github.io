@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
-import { getLatest, kb } from '../lib/releases';
+import { getLatest } from '../lib/releases';
 const latest = await getLatest();
-const zip = latest.jetbrainsZip;
 ---
 <Base title="Install" description="Install Slop Sensei for free in VS Code, Cursor, Windsurf, IntelliJ IDEA or Android Studio. It takes about a minute." hideInstall>
 <div class="page">
@@ -39,12 +38,12 @@ const zip = latest.jetbrainsZip;
 
   <div class="panel" id="jetbrains" role="tabpanel" aria-labelledby="t-jetbrains" hidden>
     <ol>
-      <li>Download the plugin file below. <strong>Don't unzip it.</strong></li>
-      <li>In <strong>Settings › Plugins</strong>, click <strong>⚙</strong> and choose <strong>Install Plugin from Disk…</strong></li>
-      <li>Pick the file, restart, then choose <strong>Tools › Start a Lesson…</strong></li>
+      <li>In <strong>Settings › Plugins › Marketplace</strong>, search <strong>Slop Sensei</strong> and click <strong>Install</strong>. Or open it on JetBrains Marketplace below.</li>
+      <li>Open a project that uses git.</li>
+      <li>Choose <strong>Tools › Start a Lesson…</strong> and pick what to learn.</li>
     </ol>
-    <a class="btn btn-primary" href={zip.url}>Download .zip · {kb(zip.size)}</a>
-    <p class="facts">IntelliJ IDEA, Android Studio and other JetBrains IDEs, version {site.jetbrainsMin} or newer · <code>{zip.name}</code></p>
+    <a class="btn btn-primary" href={site.jetbrainsMarketplace}>Open in JetBrains Marketplace →</a>
+    <p class="facts">IntelliJ IDEA, Android Studio and other JetBrains IDEs, version {site.jetbrainsMin} or newer · updates by itself</p>
   </div>
 
   <p class="after">Shortcuts, voices and agent notes are in the <a href="/guide">Guide</a>. Found a problem? <a href="/support">Tell us</a>.<br>

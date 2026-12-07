@@ -31,15 +31,11 @@ export function getReleases(): Promise<Release[]> {
   return cache;
 }
 
-/** What the download page needs: version and the JetBrains zip. */
+/** What the download page needs: the latest version. */
 export async function getLatest() {
   const latest = (await getReleases())[0];
-  const zip = latest?.assets.find((a) => /jetbrains.*\.zip$/.test(a.name));
   return {
     version: latest?.version ?? fallbackRelease.version,
     date: latest?.date ?? fallbackRelease.date,
-    jetbrainsZip: zip ?? fallbackRelease.jetbrainsZip,
   };
 }
-
-export const kb = (bytes: number) => `${Math.round(bytes / 1000)} KB`;

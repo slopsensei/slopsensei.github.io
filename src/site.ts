@@ -11,6 +11,7 @@ export const site = {
   email: 'hello@shipronin.com',
   marketplace: 'https://marketplace.visualstudio.com/items?itemName=slopsensei.slop-sensei',
   openvsx: 'https://open-vsx.org/extension/slopsensei/slop-sensei',
+  jetbrainsMarketplace: 'https://plugins.jetbrains.com/plugin/37072-slop-sensei',
   vscodeMin: '1.90',
   jetbrainsMin: '2026.2',
 };
@@ -18,9 +19,4 @@ export const site = {
 export const fallbackRelease = {
   version: '0.5.1',
   date: '2026-12-05',
-  jetbrainsZip: {
-    name: 'slop-sensei-jetbrains-0.5.1.zip',
-    url: 'https://github.com/slopsensei/slopsensei.github.io/releases/download/v0.5.1/slop-sensei-jetbrains-0.5.1.zip',
-    size: 344760,
-  },
 };
