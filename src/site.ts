@@ -1,4 +1,4 @@
-// One place for links and the release used when GitHub can't be reached at build time.
+// One place for links and editor requirements.
 export const site = {
   name: 'Slop Sensei',
   tagline: 'Your AI wrote it. Now understand it.',
@@ -14,11 +14,4 @@ export const site = {
   jetbrainsMarketplace: 'https://plugins.jetbrains.com/plugin/37072-slop-sensei',
   vscodeMin: '1.90',
   jetbrainsMin: '2026.2',
-  jetbrainsVersion: '0.5.1', // the version on JetBrains Marketplace; may trail the latest release
-
-};
-
-export const fallbackRelease = {
-  version: '0.5.1',
-  date: '2026-12-05',
 };

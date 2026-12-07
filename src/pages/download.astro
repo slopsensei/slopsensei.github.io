@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
-import { getLatest } from '../lib/releases';
-const latest = await getLatest();
 ---
 <Base title="Install" description="Install Slop Sensei for free in VS Code, Cursor, Windsurf, IntelliJ IDEA or Android Studio. It takes about a minute." hideInstall>
 <div class="page">
-  <span class="eyebrow"><i></i>Version {latest.version}</span>
+  <span class="eyebrow"><i></i>Free · updates by itself</span>
   <h1>Install Slop Sensei</h1>
   <p class="lead">Free. Pick your editor; it takes about a minute.</p>
 
@@ -43,7 +41,7 @@ const latest = await getLatest();
       <li>Choose <strong>Tools › Start a Lesson…</strong> and pick what to learn.</li>
     </ol>
     <a class="btn btn-primary" href={site.jetbrainsMarketplace}>Open in JetBrains Marketplace →</a>
-    <p class="facts">IntelliJ IDEA, Android Studio and other JetBrains IDEs, version {site.jetbrainsMin} or newer · Slop Sensei {site.jetbrainsVersion} · updates by itself</p>
+    <p class="facts">IntelliJ IDEA, Android Studio and other JetBrains IDEs, version {site.jetbrainsMin} or newer · updates by itself</p>
   </div>
 
   <p class="after">Shortcuts, voices and agent notes are in the <a href="/guide">Guide</a>. Found a problem? <a href="/support">Tell us</a>.<br>
