@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
+import { site } from '../site';
 ---
 <Base>
 <!-- HERO: description + live demo, together in the first view -->
@@ -20,7 +21,7 @@ import Demo from '../components/Demo.astro';
         <a href="/download#intellij">IntelliJ IDEA</a>
         <a href="/download#android-studio">Android Studio</a>
       </div>
-      <p class="small">No account, no AI tokens, nothing leaves your computer.</p>
+      <p class="small">On the <a href={site.marketplace}>VS Code Marketplace</a>, <a href={site.openvsx}>Open VSX</a> and <a href={site.jetbrainsMarketplace}>JetBrains Marketplace</a>. No account, no AI tokens, nothing leaves your computer.</p>
     </div>
     <Demo />
   </div>
