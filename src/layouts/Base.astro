@@ -12,6 +12,24 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tag
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const path = Astro.url.pathname.replace(/\.html$/, '');
+// Structured data: tells search engines this is a free app for these editors, and who makes it.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: site.name,
+    description: site.description,
+    url: Astro.site!.href,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'VS Code, Cursor, Windsurf, IntelliJ IDEA, Android Studio',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    downloadUrl: site.marketplace,
+    image: new URL('/logo.png', Astro.site).href,
+    author: { '@type': 'Person', ...site.author },
+    sameAs: [site.marketplace, site.openvsx, site.jetbrainsMarketplace],
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site!.href },
+];
 const nav = [
   { href: '/guide', label: 'Guide' },
   { href: '/#why', label: 'Why Sensei' },
@@ -39,6 +57,7 @@ const nav = [
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- Light by default; a visitor's own choice is remembered. Runs before paint, so there is no flash. -->
   <script is:inline>
     try { if (localStorage.getItem('ss-theme') === 'paper-dark') document.documentElement.dataset.theme = 'paper-dark'; } catch (e) {}
