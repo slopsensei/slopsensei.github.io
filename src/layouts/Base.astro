@@ -6,29 +6,31 @@ import '@fontsource/jetbrains-mono/600.css';
 import '../styles/global.css';
 import { site } from '../site';
 
-interface Props { title?: string; description?: string; hideInstall?: boolean }
-const { title, description = site.description, hideInstall = false } = Astro.props;
+interface Props { title?: string; description?: string; hideInstall?: boolean; noindex?: boolean }
+const { title, description = site.description, hideInstall = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const path = Astro.url.pathname.replace(/\.html$/, '');
-// Structured data: tells search engines this is a free app for these editors, and who makes it.
+// Structured data only where it describes the page: the app on home and install, the site on home.
+const isHome = canonical.pathname === '/';
 const jsonLd = [
-  {
+  ...(isHome ? [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site!.href }] : []),
+  ...((isHome || canonical.pathname === '/download') ? [{
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: site.name,
     description: site.description,
     url: Astro.site!.href,
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'VS Code, Cursor, Windsurf, IntelliJ IDEA, Android Studio',
+    // Editors are not operating systems; the IDEs run on these three.
+    operatingSystem: 'Windows, macOS, Linux',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     downloadUrl: site.marketplace,
     image: new URL('/logo.png', Astro.site).href,
     author: { '@type': 'Person', ...site.author },
     sameAs: [site.marketplace, site.openvsx, site.jetbrainsMarketplace],
-  },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site!.href },
+  }] : []),
 ];
 const nav = [
   { href: '/guide', label: 'Guide' },
@@ -44,6 +46,7 @@ const nav = [
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
+  {noindex && <meta name="robots" content="noindex, follow">}
   <link rel="canonical" href={canonical}>
   <link rel="icon" href="/favicon.png">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -56,6 +59,9 @@ const nav = [
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={`${site.name}: ${site.tagline}`}>
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- Light by default; a visitor's own choice is remembered. Runs before paint, so there is no flash. -->
@@ -68,7 +74,7 @@ const nav = [
   <a class="skip" href="#main">Skip to content</a>
   <header class="site">
     <div class="container">
-      <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32"><span class="name">Slop Sensei</span></a>
+      <a class="brand" href="/" aria-label="Slop Sensei home"><img src="/logo.svg" alt="" width="32" height="32"><span class="name">Slop Sensei</span></a>
       <nav aria-label="Main">
         {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
       </nav>
@@ -89,7 +95,7 @@ const nav = [
 
   <footer class="site">
     <div class="container">
-      <a class="brand" href="/"><img src="/logo.svg" alt="" width="26" height="26">Slop Sensei</a>
+      <a class="brand" href="/" aria-label="Slop Sensei home"><img src="/logo.svg" alt="" width="26" height="26">Slop Sensei</a>
       <div class="links">
         <a href="/download">Download</a><a href="/guide">Guide</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/license">License</a><a href={site.sponsor}>Sponsor</a><a href={site.linkedin}>LinkedIn</a>
       </div>
