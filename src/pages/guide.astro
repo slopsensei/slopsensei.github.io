@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Lessons, shortcuts, voices and settings" description="How to use Slop Sensei: start a lesson, controls and keyboard shortcuts, voices, who writes the explanations, and settings.">
+<Base title="Lessons, MR/PR reviews, shortcuts & voices" description="Learn how Slop Sensei teaches AI-written code, reviews GitHub, GitLab and Bitbucket MRs/PRs, and answers questions with Ask AI. Shortcuts, voices and settings.">
 <article class="prose">
   <span class="kicker">Guide</span>
   <h1>Using Slop Sensei</h1>
-  <p>Everything the home page leaves out: how to start a lesson, the controls and shortcuts, the voices, and where the explanations come from.</p>
+  <p>Everything the home page leaves out: how to start a lesson, review an MR or PR, the controls and shortcuts, the voices, and where the explanations come from.</p>
   <nav class="toc" aria-label="On this page">
-    <a href="#start">Start a lesson</a><a href="#playing">While it plays</a><a href="#keys">Shortcuts</a><a href="#voice">Voices</a><a href="#explanations">Explanations</a><a href="#settings">Settings</a><a href="#languages">Languages</a>
+    <a href="#start">Start a lesson</a><a href="#review">Review an MR/PR</a><a href="#playing">While it plays</a><a href="#keys">Shortcuts</a><a href="#voice">Voices</a><a href="#explanations">Explanations</a><a href="#settings">Settings</a><a href="#languages">Languages</a>
   </nav>
 
   <h2 id="start">Start a lesson</h2>
@@ -23,6 +23,7 @@ import Base from '../layouts/Base.astro';
     <tr><th>Source</th><th>What it teaches</th></tr>
     <tr><td><strong>Uncommitted changes</strong></td><td>Everything not committed yet, including new files</td></tr>
     <tr><td><strong>This branch</strong></td><td>Everything since the branch left main, including uncommitted work</td></tr>
+    <tr><td><strong>Review an MR</strong> (or PR)</td><td>An open merge or pull request on GitHub, GitLab or Bitbucket Cloud. Nothing is checked out, so your branch and unsaved work stay as they are</td></tr>
     <tr><td><strong>Last commit</strong></td><td>The changes in the last commit</td></tr>
     <tr><td><strong>Record your agent</strong></td><td>Only what changes while recording. Start, let your agent work, then stop.</td></tr>
     <tr><td><strong>Resume a saved lesson</strong></td><td>A lesson from before, from where you stopped</td></tr>
@@ -36,9 +37,19 @@ import Base from '../layouts/Base.astro';
     <li><strong>Where the lesson sits.</strong> Beside the code, as an outline of every step, or at the bottom, showing the current step and what comes next. The layout button in the lesson's header switches between them.</li>
     <li><strong>Following the voice.</strong> The word being spoken is marked, and sentences already said turn grey.</li>
     <li><strong>Click or type in the code</strong> and the lesson pauses, so you can look around. Press play to go on.</li>
-    <li><strong>Add step to chat</strong> puts the whole step (file, lines, code and explanation) into your editor's own AI chat, unsent, with "Explain only. Don't edit files or run commands unless I ask." Copilot Chat in VS Code, Cursor's chat in Cursor.</li>
+    <li><strong>Ask AI.</strong> On any step, choose <strong>Ask</strong> or <strong>Plan fix</strong>. Slop Sensei opens a new chat with your words and the whole step (file, lines, code and explanation) filled in, unsent. Ask only answers and never edits; Plan fix shows a short plan and asks before it changes code. VS Code uses Copilot Chat, Cursor uses Cursor's chat, and JetBrains IDEs copy it for you to paste.</li>
     <li><strong>End lesson</strong> opens the real file at the same place. When the lesson is done, choose <strong>Replay</strong> or <strong>Open real files</strong>.</li>
   </ul>
+
+  <h2 id="review">Review an MR or PR</h2>
+  <p>Choose <strong>Review an MR</strong> (or PR) on the start screen, then pick an open review or paste its link. Slop Sensei teaches the change in the order it was built, before you approve it.</p>
+  <ul>
+    <li><strong>Nothing is checked out.</strong> The review is fetched into Slop Sensei's own git refs. Your branch, files and unsaved work stay as they are.</li>
+    <li><strong>Comments stay drafts.</strong> Comment on any step, choose other lines if needed, and edit or delete the draft. <strong>Polish with AI</strong> turns a quick note into a clear, polite comment; <strong>Undo</strong> brings your words back.</li>
+    <li><strong>Submit review</strong> sends all drafts together with a summary and your verdict: Comment, Approve or Request changes. Nothing is sent before that.</li>
+    <li><strong>New code pushed?</strong> The review bar says so. <strong>See what changed</strong> plays only the code since your last review, so you do not approve code you have not seen.</li>
+  </ul>
+  <p>It works with GitHub, GitLab and Bitbucket Cloud, using the sign-in you already have where possible. What is sent, and when, is listed in the <a href="/privacy">privacy note</a>.</p>
 
   <h2 id="keys">Keyboard shortcuts</h2>
   <h3>In the lesson</h3>
@@ -65,7 +76,7 @@ import Base from '../layouts/Base.astro';
   <p>The teacher reads each explanation aloud, and each step waits for it. Click the voice name in the lesson, or run <strong>Slop Sensei: Choose Voice</strong>. All voices are free and run on your computer.</p>
   <table>
     <tr><th>Voice</th><th>What it is</th></tr>
-    <tr><td><strong>Natural voices</strong></td><td>The most human-sounding: 13 English voices, American and British. Downloaded once from inside the picker. <strong>Fast</strong> (about 350 MB) uses the GPU; <strong>Small</strong> (about 125 MB) runs on the CPU and is slower.</td></tr>
+    <tr><td><strong>Natural voices</strong></td><td>The most human-sounding: 13 English voices, American and British. Downloaded once from inside the picker (about 350 MB). It runs on the graphics chip (WebGPU); where the editor cannot use it, the natural voice is not offered.</td></tr>
     <tr><td><strong>Mac voices</strong></td><td>macOS voices, including the free Premium and Enhanced ones (for example Ava, Zoe, Evan, or Isha for Indian English). Hindi voices too.</td></tr>
     <tr><td><strong>Basic voice</strong></td><td>The editor's built-in voice. The most robotic.</td></tr>
   </table>
@@ -99,7 +110,7 @@ import Base from '../layouts/Base.astro';
   </table>
 
   <h2 id="languages">Languages</h2>
-  <p>Kotlin and TypeScript work best. Java, Swift, Dart, Go, C# and Rust also get class-and-method steps. Other files get one step per change.</p>
+  <p>Kotlin, TypeScript and Python work best. Java, Swift, Dart, Go, C# and Rust also get class-and-method steps. Other files get one step per change.</p>
   <p>New here? <a href="/download">Install Slop Sensei</a>. Stuck? See <a href="/support">Support</a>.</p>
 </article>
 </Base>

@@ -3,25 +3,25 @@ import Base from '../layouts/Base.astro';
 import Demo from '../components/Demo.astro';
 import { site } from '../site';
 ---
-<Base title="Understand the code your AI wrote">
+<Base title="AI code explainer for VS Code, Cursor & JetBrains">
 <!-- HERO: description + live demo, together in the first view -->
 <section class="hero">
   <div class="container">
     <div>
       <span class="eyebrow"><i></i>Free · runs on your computer</span>
       <h1>Your AI wrote it.<br>Now <span class="brushed">understand it.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 15C58 7 150 3 297 6c2 0 2 3 0 3-70 1-130 3-180 6-40 2-78 4-112 6-3 0-4-4-2-6z"/></svg></span></h1>
-      <p class="lead">Slop Sensei turns your agent's code into a lesson inside your editor. It types each piece in the order a person would build it, and explains why, out loud.</p>
+      <p class="lead">Slop Sensei is a free AI code explainer that turns your agent's code into a lesson inside your editor. It types each piece in the order a person would build it, and explains why, out loud.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="/download#vscode">Install for VS Code <span aria-hidden="true">→</span></a>
       </div>
       <div class="editors" aria-label="Also available for">
         <span>Also for</span>
         <a href="/download#cursor">Cursor</a>
-        <a href="/download#windsurf">Windsurf</a>
-        <a href="/download#intellij">IntelliJ IDEA</a>
-        <a href="/download#android-studio">Android Studio</a>
+        <a href="/download#cursor">Windsurf</a>
+        <a href="/download#jetbrains">IntelliJ IDEA</a>
+        <a href="/download#jetbrains">Android Studio</a>
       </div>
-      <p class="small">Works with Claude Code, Cursor, Codex, Copilot and Gemini CLI. On the <a href={site.marketplace}>VS Code Marketplace</a>, <a href={site.openvsx}>Open VSX</a> and <a href={site.jetbrainsMarketplace}>JetBrains Marketplace</a>. No account, no AI tokens, nothing leaves your computer.</p>
+      <p class="small">Works with Claude Code, Cursor, Codex, Copilot and Gemini CLI. On the <a href={site.marketplace}>VS Code Marketplace</a>, <a href={site.openvsx}>Open VSX</a> and <a href={site.jetbrainsMarketplace}>JetBrains Marketplace</a>. No account. Built-in lessons use no AI tokens; AI runs only when you ask.</p>
     </div>
     <Demo />
   </div>
@@ -69,6 +69,7 @@ import { site } from '../site';
         </tbody>
       </table>
     </div>
+    <p class="compare-foot"><strong>Reviewing an MR or PR?</strong> Open one from GitHub, GitLab or Bitbucket Cloud without checking out the branch. Slop Sensei teaches the change, keeps your comments as drafts and sends them together when you submit. <a href="/guide#review">See how MR and PR reviews work →</a></p>
     <p class="compare-foot">Questions? See the <a href="/support#faq">FAQ</a>.</p>
   </div>
 </section>

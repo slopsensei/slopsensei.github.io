@@ -3,7 +3,7 @@ export const site = {
   name: 'Slop Sensei',
   tagline: 'Your AI wrote it. Now understand it.',
   // Search results cut descriptions at about 160 characters.
-  description: 'Turn the code your AI agent wrote into a lesson, typed step by step and explained out loud. Free for VS Code, Cursor, IntelliJ and Android Studio.',
+  description: 'Understand and review AI-written code: step-by-step lessons explained out loud in VS Code, Cursor, IntelliJ and Android Studio. Free; no AI tokens by default.',
   repo: 'slopsensei/slopsensei.github.io',
   github: 'https://github.com/slopsensei/slopsensei.github.io',
   issues: 'https://github.com/slopsensei/slopsensei.github.io/issues',
